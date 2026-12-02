@@ -321,9 +321,8 @@ JSON 示例（时间仅展示格式，不可照抄）：
 
 
 def request(user_content):
-    body = {"model": MODEL, "thinking": {"type": "enabled"}, "reasoning_effort": "high",
+    body = {"model": MODEL, "thinking": {"type": "disabled"},
             "response_format": {"type": "json_object"}, "stream": False,
-            # Leave room for reasoning before the final event JSON.
             "max_tokens": 16384,
             "messages": [{"role": "system", "content": SYSTEM_PROMPT},
                          {"role": "user", "content": user_content}]}
@@ -487,7 +486,7 @@ def build(calendar_slots=DEFAULT_CALENDAR_SLOTS):
         "\n无输入时截取当前屏幕；共享输入时接受第一张图片或文字。"
         "\n识别后逐条打开日历编辑页：可改时间、日历、标题、地点和备注，点“添加”才保存。"
         "\n默认提前30分钟提醒；备注记录来源、添加时间、原文及实际活动说明。"
-        "\n模型思考强度high；一次请求按实际候选归类。下方0等于1分支只保存选择，不执行日程查询，请保持条件不变。"
+        "\n模型默认关闭思考，一次请求按实际候选归类。下方0等于1分支只保存选择，不执行日程查询，请保持条件不变。"
         "正式名称保持“CalShot”，同一版本只保留一份。"
         "\n缺年份用今年，缺结束时间用开始后一小时；在系统编辑页修改。\n独立版本，参考Add to Calendar，无自动更新。"))
     key_index = len(A)

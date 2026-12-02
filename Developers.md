@@ -1,6 +1,6 @@
 # CalShot 开发说明
 
-CalShot 使用 Python 生成原生 iPhone 快捷指令。日常安装和使用见[README](README.md)，版本变化见[版本历史](History.md)。当前快捷指令版本为0.1.13，正式流程没有阶段计时或通知。
+CalShot 使用 Python 生成原生 iPhone 快捷指令。日常安装和使用见[README](README.md)，版本变化见[版本历史](History.md)。当前快捷指令版本为 0.1.14，正式流程没有阶段计时或通知。
 
 ## 环境与结构
 
@@ -43,7 +43,7 @@ python manage.py build --calendar-slots 3
 | `dist/verification.json` | 本地检查结果和验收范围 |
 | `dist/reminder-runtime-check/` | 当前独立提醒自检的生成文件 |
 
-重建会核对已有签名与源码及输出校验值；旧安装文件即使仍存在，也不代表与新源码匹配。当前0.1.13曾撤回阶段通知试验，仅比较版本号不足以区分文件。
+重建会核对已有签名与源码及输出校验值；旧安装文件即使仍存在，也不代表与新源码匹配。0.1.13 曾撤回阶段通知试验，仅比较版本号不足以区分文件。
 
 ## Windows 签名
 
@@ -83,7 +83,7 @@ shortcuts sign --mode anyone --input 'dist/calshot.unsigned.shortcut' --output '
 
 选中的真实名称和标识在本地校验及去重；同名不同标识提示配置错误。候选名称和默认名称进入一次识别请求，标识及完整配置源码不发送给模型。编辑页通过名称变量预选，不能把本地读到标识解释为按ID绑定已通过真机验证。
 
-模型请求使用 `https://api.deepseek.com/chat/completions`、`deepseek-flash`、开启思考及 `high` 强度、JSON输出、非流式和16,384 token上限。图片保持原始尺寸，JPEG质量0.85，细节为 `high`。其他厂商与接口尚未接入。
+模型请求使用 `https://api.deepseek.com/chat/completions`、`deepseek-flash`、关闭思考（`thinking.type = disabled`）、JSON 输出、非流式和 16,384 token 上限。图片保持原始尺寸，JPEG质量0.85，细节为 `high`。其他厂商与接口尚未接入。
 
 模型未知时间留空，由快捷指令按README默认规则补齐。提醒值为：`null`或无效值默认30分钟，`-1`不提醒，`0`开始时，正整数为提前分钟数。三个原生提醒选项均为字面量，提前提醒使用 `Custom` 和计算后的ISO时刻；每条事件只在系统编辑页确认，由用户保存。
 

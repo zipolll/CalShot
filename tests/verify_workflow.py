@@ -457,8 +457,8 @@ class FixtureRunner:
                 headers, body = self.resolve(p["WFHTTPHeaders"]), self.resolve(p["WFJSONValues"])
                 assert headers["Authorization"] == "Bearer fixture-key-not-real"
                 assert p["WFURL"] == ENDPOINT
-                assert body["model"] == MODEL and body["thinking"]["type"] == "enabled"
-                assert body["reasoning_effort"] == "high"
+                assert body["model"] == MODEL and body["thinking"] == {"type": "disabled"}
+                assert "reasoning_effort" not in body
                 assert body["stream"] is False and body["max_tokens"] == 16384
                 assert body["response_format"] == {"type": "json_object"}
                 self.requests.append(body)
